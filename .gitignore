@@ -1,0 +1,13 @@
+# Datensätze
+data/
+*.jpeg
+*.png
+
+# Generierte Modelle und Logs
+*.pth
+*.csv
+
+# Python und System
+__pycache__/
+*.pyc
+.DS_Store

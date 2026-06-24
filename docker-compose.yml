@@ -1,0 +1,51 @@
+services:
+  baseline-trainer:
+    build: .
+    volumes:
+      - .:/app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+              
+  attack-a-trainer:
+    build: .
+    volumes:
+      - .:/app
+    command: python label_flipping.py
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+              
+  attack-b-trainer:
+    build: .
+    volumes:
+      - .:/app
+    command: python backdoor.py
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  attack-b-alpha-trainer:
+    build: .
+    volumes:
+      - .:/app
+    command: python backdoor_alpha.py
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
